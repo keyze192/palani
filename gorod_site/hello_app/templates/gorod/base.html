@@ -1,0 +1,57 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Сургут - Энергетическая столица России{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" href="{% static 'images/favicon.ico' %}" type="image/x-icon">
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                <span>СУРГУТ</span>
+            </div>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="{% url 'attractions' %}" class="{% if 'attractions' in request.path %}active{% endif %}">
+                    <i class="fas fa-landmark"></i> Достопримечательности
+                </a></li>
+                <li><a href="{% url 'kultura' %}" class="{% if 'culture' in request.path %}active{% endif %}">
+                    <i class="fas fa-theater-masks"></i> Культура
+                </a></li>
+                <li><a href="{% url 'svyaz' %}" class="{% if 'contact' in request.path %}active{% endif %}">
+                    <i class="fas fa-envelope"></i> Контакты
+                </a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <main class="container">
+        {% block content %}
+
+        {% endblock %}
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Сайт о городе Сургут. Все права защищены.</p>
+            <p>Сайт создан в учебных целях. Фотографии взяты из открытых источников.</p>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

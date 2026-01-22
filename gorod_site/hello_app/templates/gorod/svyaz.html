@@ -1,0 +1,24 @@
+{% extends 'gorod/base.html' %}
+
+{% block title %}Контакты | Сургут{% endblock %}
+
+{% block content %}
+    <h1>Связаться с автором</h1>
+    
+    <p>Если вы хотите узнать больше о Сургуте или предложить добавить информацию, напишите мне!</p>
+    
+    <p><strong>Электронная почта:</strong> 
+    <a href="mailto:your_email@example.com">Написать письмо</a></p>
+    
+    <p><strong>Социальные сети:</strong><br>
+    <a href="https://vk.com/your_profile" target="_blank">ВКонтакте</a> | 
+    <a href="https://t.me/your_profile" target="_blank">Telegram</a></p>
+    
+    <h2>Карта сайта</h2>
+    <ul>
+         <li><a href="{% url 'index' %}">Главная страница</a></li>
+            <li><a href="{% url 'attractions' %}">Достопримечательности</a></li>
+            <li><a href="{% url 'kultura' %}">Культура и традиции</a></li>
+            <li><a href="{% url 'svyaz' %}">Контакты</a></li>
+    </ul>
+{% endblock %}
